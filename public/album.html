@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Capsule — Альбом</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="css/album.css">
+</head>
+<body>
+
+<main class="album-page">
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="/images/image%209.png" alt="Time Capsule" class="logo-image">
+        </a>
+        <nav class="navigation">
+            <a href="index.html" class="nav-link">Главная</a>
+            <a href="diary.html" class="nav-link">Дневник</a>
+            <a href="capsules.html" class="nav-link">Капсулы</a>
+            <a href="history.html" class="nav-link active">Моя история</a>
+            <a href="calendar.html" class="nav-link">Календарь</a>
+            <a href="statistics.html" class="nav-link">Настроение</a>
+        </nav>
+        <div class="header-actions">
+            <a href="profile.html" class="icon-button" aria-label="Профиль">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="8" r="3.5"></circle>
+                    <path d="M5 20C5.5 16.5 8.1 14.5 12 14.5C15.9 14.5 18.5 16.5 19 20"></path>
+                    <circle cx="12" cy="12" r="10"></circle>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <a href="history.html" class="back-to-history" title="Назад к альбомам">
+        <i class="fas fa-chevron-left"></i>
+    </a>
+
+    <div class="editor-layout">
+        <aside class="editor-sidebar">
+            <div class="sidebar-header">
+                <h2>Редактор альбома</h2>
+                <p>Создайте свой уникальный альбом</p>
+            </div>
+
+            <div class="sidebar-tabs">
+                <button class="tab-btn active" data-tab="elements"><i class="fas fa-star"></i> Фото</button>
+                <button class="tab-btn" data-tab="text"><i class="fas fa-font"></i> Текст</button>
+                <button class="tab-btn" data-tab="stickers"><i class="fas fa-smile"></i> Стикеры</button>
+                <button class="tab-btn" data-tab="shapes"><i class="fas fa-shapes"></i> Фигуры</button>
+            </div>
+
+            <div class="tab-content active" id="tab-elements">
+                <label class="upload-area">
+                    <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <p>Загрузить фото<br><small>или перетащи сюда</small></p>
+                    <input type="file" id="albumPhotoInput" accept="image/*" multiple hidden>
+                </label>
+            </div>
+
+            <div class="tab-content" id="tab-text">
+                <button class="action-btn" id="addTextBtn"><i class="fas fa-plus"></i> Добавить текст</button>
+            </div>
+
+            <div class="tab-content" id="tab-stickers">
+                <div class="sticker-grid">
+                    <button class="sticker-btn"><i class="fa-solid fa-heart" style="color: #d17a8e;"></i></button>
+                    <button class="sticker-btn"><i class="fa-solid fa-star" style="color: #e8d5a8;"></i></button>
+                    <button class="sticker-btn"><i class="fa-solid fa-moon" style="color: #9b8bc4;"></i></button>
+                    <button class="sticker-btn"><i class="fa-solid fa-rose" style="color: #b5495f;"></i></button>
+                    <button class="sticker-btn"><i class="fa-solid fa-crown" style="color: #d8b477;"></i></button>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-shapes">
+                <div class="shape-grid">
+                    <button class="shape-btn" onclick="window.addShape('rect')"></button>
+                    <button class="shape-btn circle" onclick="window.addShape('circle')"></button>
+                    <button class="shape-btn line" onclick="window.addShape('line')"></button>
+                </div>
+            </div>
+
+            <button class="save-album-btn" id="saveAlbum">Сохранить альбом <i class="fas fa-heart"></i></button>
+        </aside>
+
+        <section class="book-container">
+            <div class="book-wrapper">
+                <div class="book-spread" id="bookSpread"></div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- ВСПЛЫВАЮЩАЯ ПАНЕЛЬ, КОТОРАЯ ВСЕГДА ПОВЕРХ ВСЕГО -->
+<div class="floating-panel">
+    <div class="page-controls">
+        <button id="prevPage" class="page-arrow" onclick="window.flipPage('prev')"><i class="fas fa-chevron-left"></i></button>
+        <span id="pageIndicator">Разворот 1</span>
+        <button id="nextPage" class="page-arrow" onclick="window.flipPage('next')"><i class="fas fa-chevron-right"></i></button>
+    </div>
+    
+    <div class="format-toolbar">
+        <span style="font-size:12px; color:#8f6f79; margin-right:5px;">Выдели текст:</span>
+        <select id="fontFamily" onchange="window.applyStyle('fontName', this.value)">
+            <option value="Cormorant Garamond">Cormorant</option>
+            <option value="Montserrat">Montserrat</option>
+        </select>
+        <select id="fontSize" onchange="window.applyStyle('fontSize', this.value + 'px')">
+            <option value="14">14</option>
+            <option value="18">18</option>
+            <option value="24" selected>24</option>
+            <option value="32">32</option>
+        </select>
+        <button onclick="window.applyStyle('bold')"><b>B</b></button>
+        <button onclick="window.applyStyle('italic')"><i>I</i></button>
+        <button onclick="window.applyStyle('underline')"><u>U</u></button>
+        <input type="color" id="textColor" onchange="window.applyStyle('foreColor', this.value)" value="#3b2a2a" title="Цвет">
+    </div>
+</div>
+
+<script src="js/album.js"></script>
+</body>
+</html>

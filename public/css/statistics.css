@@ -1,0 +1,310 @@
+
+/* ===== ОСНОВА ===== */
+
+.statistics-page {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background: #10080b;
+    color: #ead4d7;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* ===== ФОН ===== */
+
+.statistics-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ===== ШАПКА ===== */
+
+.statistics-page .header {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+}
+
+/* ===== ПОИСК ===== */
+
+.statistics-page .search-panel {
+    position: relative;
+    z-index: 10;
+}
+
+/* ===== СОДЕРЖИМОЕ ===== */
+
+.statistics-content {
+    width: min(1450px, 90%);
+    margin: 0 auto;
+    padding: 30px 0 45px;
+}
+
+/* ===== ЗАГОЛОВОК ===== */
+
+.statistics-heading {
+    margin-bottom: 25px;
+}
+
+.statistics-heading h1 {
+    margin: 0 0 5px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 500;
+    color: #e0b5bd;
+}
+
+.statistics-heading h1 span {
+    color: #c47d91;
+}
+
+.statistics-heading p {
+    margin: 0;
+    font-size: 16px;
+    color: #d0b8bd;
+}
+
+/* ===== РАСПОЛОЖЕНИЕ ===== */
+
+.statistics-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 30px;
+    align-items: center;
+}
+
+/* ===== ГРАФИК ===== */
+
+.mood-chart-card {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 55px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 18px 15px 15px 0;
+    box-sizing: border-box;
+}
+
+.chart-emotions {
+    height: 210px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chart-emotions span {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #bd8193;
+    border-radius: 50%;
+    color: #d69aaa;
+    font-size: 22px;
+}
+
+.chart-main {
+    min-width: 0;
+}
+
+.chart-area {
+    width: 100%;
+}
+
+.chart-area svg {
+    display: block;
+    width: 100%;
+    height: 260px;
+    overflow: visible;
+}
+
+.chart-grid line {
+    stroke: rgba(190, 125, 145, 0.2);
+    stroke-width: 1;
+}
+
+.chart-line {
+    fill: none;
+    stroke: #c17c92;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.chart-point {
+    fill: #d18ba0;
+    stroke: #e2a9b8;
+    stroke-width: 1;
+    filter: drop-shadow(0 0 6px rgba(209, 139, 160, 0.7));
+}
+
+.chart-dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    margin-top: 4px;
+    color: #cbaab1;
+    font-size: 12px;
+}
+
+.chart-empty {
+    grid-column: 2;
+    margin: 10px 0 0;
+    color: #b98f9a;
+    font-size: 12px;
+}
+
+/* ===== ЧАСТЫЕ ЭМОЦИИ ===== */
+
+.mood-summary {
+    padding: 22px 20px;
+    border: 1px solid rgba(190, 125, 145, 0.48);
+    border-radius: 17px;
+    background: rgba(23, 12, 17, 0.88);
+    backdrop-filter: blur(8px);
+}
+
+.mood-summary h2 {
+    margin: 0 0 22px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 500;
+    color: #e5c2c8;
+}
+
+.emotion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.emotion-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.emotion-face {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 23px;
+    color: #211116;
+}
+
+.emotion-face.happy {
+    background: #d8a77f;
+}
+
+.emotion-face.calm {
+    background: #c49a7d;
+}
+
+.emotion-face.sad {
+    background: #b17b83;
+}
+
+.emotion-face.angry {
+    background: #9b6275;
+}
+
+.emotion-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: #d8bdc3;
+    font-size: 13px;
+}
+
+.emotion-info strong {
+    font-weight: 400;
+    color: #cba3ad;
+}
+
+/* ===== КНОПКА ===== */
+
+.statistics-bottom {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.statistics-save {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 190px;
+    padding: 12px 23px;
+    border: 1px solid #bd8193;
+    border-radius: 30px;
+    background: #87485e;
+    color: #fff0f2;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.statistics-save:hover {
+    background: #a65e76;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+
+@media (max-width: 850px) {
+    .statistics-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .mood-summary {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .statistics-bottom {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 550px) {
+    .statistics-content {
+        width: 92%;
+        padding-top: 25px;
+    }
+
+    .statistics-heading h1 {
+        font-size: 34px;
+    }
+
+    .mood-chart-card {
+        grid-template-columns: 35px minmax(0, 1fr);
+        gap: 5px;
+    }
+
+    .chart-emotions span {
+        width: 29px;
+        height: 29px;
+        font-size: 17px;
+    }
+
+    .chart-area svg {
+        height: 190px;
+    }
+
+    .chart-dates {
+        font-size: 9px;
+    }
+}

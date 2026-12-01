@@ -1,0 +1,36 @@
+.back-to-profile {
+    position: fixed;
+    top: 85px;
+    left: 230px;
+    z-index: 50;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 11px 18px;
+
+    color: #e5c5d0;
+    background: #291923;
+    border: 1px solid #704352;
+    border-radius: 25px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    text-decoration: none;
+
+    transition: .25s;
+}
+
+.back-to-profile:hover {
+    background: #573040;
+    border-color: #b17b8e;
+    transform: translateX(-3px);
+}
+
+@media (max-width: 720px) {
+    .back-to-profile {
+        left: 80px;
+        top: 125px;
+    }
+}

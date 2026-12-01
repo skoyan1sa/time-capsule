@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Time Capsule — Календарь</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/calendar.css">
+    <link rel="stylesheet" href="css/back-to-profile.css">
+</head>
+
+<body>
+
+<main class="calendar-page">
+
+    <!-- ФОН -->
+    <img
+        src="/images/image%2014%20(1).png"
+        class="calendar-background"
+        alt=""
+    >
+
+    <!-- ШАПКА -->
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            <img
+                src="/images/image%209.png"
+                alt="Time Capsule"
+                class="logo-image"
+            >
+        </a>
+
+        <nav class="navigation">
+            <a href="index.html" class="nav-link">Главная</a>
+            <a href="diary.html" class="nav-link">Дневник</a>
+            <a href="capsules.html" class="nav-link">Капсулы</a>
+            <a href="calendar.html" class="nav-link active">Календарь</a>
+            <a href="statistics.html" class="nav-link">Настроение</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <button class="icon-button" id="searchButton" aria-label="Поиск">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                    <path d="M16 16L21 21"></path>
+                </svg>
+            </button>
+
+            <a href="profile.html" class="icon-button" aria-label="Профиль">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="8" r="3.5"></circle>
+                    <path d="M5 20C5.5 16.5 8.1 14.5 12 14.5C15.9 14.5 18.5 16.5 19 20"></path>
+                    <circle cx="12" cy="12" r="10"></circle>
+                </svg>
+            </a>
+
+        </div>
+    </header>
+
+    <!-- ПОИСК -->
+    <div class="search-panel" id="searchPanel">
+        <input type="text" placeholder="Найти запись...">
+        <button id="closeSearch" aria-label="Закрыть поиск">×</button>
+    </div>
+
+    <!-- ОСНОВНОЕ СОДЕРЖИМОЕ -->
+    <section class="calendar-content">
+
+        <div class="calendar-heading">
+            <h1>Личный дневник <span>♡</span></h1>
+            <p>Записывай свои мысли, сохраняй моменты и отслеживай настроение.</p>
+        </div>
+
+        <div class="calendar-layout">
+
+            <!-- ЛЕВЫЙ БЛОК: КАЛЕНДАРЬ -->
+            <section class="calendar-widget">
+
+                <div class="month-header">
+
+                    <button class="month-arrow" id="prevMonth" aria-label="Предыдущий месяц">
+                        ‹
+                    </button>
+
+                    <h2 id="monthTitle">Ноябрь 2026</h2>
+
+                    <button class="month-arrow" id="nextMonth" aria-label="Следующий месяц">
+                        ›
+                    </button>
+
+                </div>
+
+                <div class="weekdays">
+                    <span>Пн</span>
+                    <span>Вт</span>
+                    <span>Ср</span>
+                    <span>Чт</span>
+                    <span>Пт</span>
+                    <span>Сб</span>
+                    <span>Вс</span>
+                </div>
+
+                <div class="calendar-days" id="calendarDays"></div>
+
+                <div class="calendar-legend">
+                    <span class="legend-dot"></span>
+                    Есть запись
+                </div>
+
+            </section>
+
+            <!-- ПРАВЫЙ БЛОК: ЗАПИСЬ -->
+            <section class="entry-editor">
+
+                <div class="entry-date-row">
+
+                    <h2 id="selectedDateTitle">25 ноября 2026</h2>
+
+                    <span class="entry-edit-icon">✎</span>
+
+                    <button class="entry-more" id="clearEntry" title="Очистить поля">
+                        ···
+                    </button>
+
+                </div>
+
+                <div class="mood-picker">
+
+                    <p>Какое у тебя настроение ♡</p>
+
+                    <div class="mood-options">
+
+                        <button class="mood-option" data-mood="Счастливое">
+                            <span>☺</span>
+                            <small>Счастливое</small>
+                        </button>
+
+                        <button class="mood-option" data-mood="Спокойное">
+                            <span>☻</span>
+                            <small>Спокойное</small>
+                        </button>
+
+                        <button class="mood-option" data-mood="Грустное">
+                            <span>☹</span>
+                            <small>Грустное</small>
+                        </button>
+
+                        <button class="mood-option" data-mood="Злое">
+                            <span>☹</span>
+                            <small>Злое</small>
+                        </button>
+
+                        <button class="mood-option" data-mood="Тревожное">
+                            <span>◉</span>
+                            <small>Тревожное</small>
+                        </button>
+
+                        <button class="mood-option" data-mood="Уставшее">
+                            <span>⌣</span>
+                            <small>Уставшее</small>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <textarea
+                    id="entryText"
+                    class="entry-textarea"
+                    placeholder="Опиши свой день..."
+                ></textarea>
+
+                <div class="entry-bottom">
+
+                    <label class="photo-upload" for="photoInput">
+
+                        <span class="photo-upload-icon">▧</span>
+
+                        <span>Добавить фото</span>
+
+                        <small>(или перетащи сюда)</small>
+
+                    </label>
+
+                    <input
+                        type="file"
+                        id="photoInput"
+                        accept="image/*"
+                        multiple
+                        hidden
+                    >
+
+                    <button class="save-entry" id="saveEntry">
+                        Сохранить запись ♡
+                    </button>
+
+                </div>
+
+                <div class="photo-preview" id="photoPreview"></div>
+
+                <p class="save-message" id="saveMessage"></p>
+
+            </section>
+
+        </div>
+
+    </section>
+
+</main>
+<script>
+    // Твой старый скрипт для кнопки назад (оставь как было)
+    const params = new URLSearchParams(window.location.search);
+    // ... (остальной код для кнопки назад) ...
+</script>
+
+<!-- ВОТ ЭТА СТРОЧКА ОБЯЗАТЕЛЬНА: -->
+<script src="js/api.js"></script>
+
+<!-- А ПОСЛЕ НЕЁ УЖЕ ОСНОВНОЙ СКРИПТ: -->
+<script src="/js/calendar.js"></script>
+<script src="js/back-to-profile.js"></script>
+
+</body>
+</html>

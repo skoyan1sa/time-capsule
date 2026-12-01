@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Time Capsule — Настроение</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/statistics.css">
+    <link rel="stylesheet" href="css/back-to-profile.css">
+</head>
+
+<body>
+
+<main class="statistics-page">
+
+    <img
+        src="/images/image%2014%20(1).png"
+        class="statistics-background"
+        alt=""
+    >
+
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            <img
+                src="/images/image%209.png"
+                alt="Time Capsule"
+                class="logo-image"
+            >
+        </a>
+
+        <nav class="navigation">
+            <a href="index.html" class="nav-link">Главная</a>
+            <a href="diary.html" class="nav-link">Дневник</a>
+            <a href="capsules.html" class="nav-link">Капсулы</a>
+            <a href="calendar.html" class="nav-link">Календарь</a>
+            <a href="statistics.html" class="nav-link active">Настроение</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <button class="icon-button" id="searchButton" aria-label="Поиск">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                    <path d="M16 16L21 21"></path>
+                </svg>
+            </button>
+
+            <a href="statistics.html" class="icon-button" aria-label="Настроение">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M8 14C9 16 10.5 17 12 17C13.5 17 15 16 16 14"></path>
+                    <circle cx="9" cy="9" r="1"></circle>
+                    <circle cx="15" cy="9" r="1"></circle>
+                </svg>
+            </a>
+
+        </div>
+    </header>
+
+    <div class="search-panel" id="searchPanel">
+        <input type="text" placeholder="Найти запись...">
+        <button id="closeSearch" aria-label="Закрыть поиск">×</button>
+    </div>
+
+    <section class="statistics-content">
+
+        <div class="statistics-heading">
+            <h1>Твоё настроение <span>♡</span></h1>
+            <p>Следи за своими эмоциями и находи баланс.</p>
+        </div>
+
+        <div class="statistics-layout">
+
+            <!-- ГРАФИК НАСТРОЕНИЯ -->
+            <section class="mood-chart-card">
+
+                <div class="chart-emotions">
+                    <span title="Счастливое">☺</span>
+                    <span title="Спокойное">☻</span>
+                    <span title="Грустное">☹</span>
+                    <span title="Злое">☹</span>
+                </div>
+
+                <div class="chart-main">
+
+                    <div class="chart-area">
+                        <svg
+                            id="moodChart"
+                            viewBox="0 0 700 260"
+                            preserveAspectRatio="none"
+                            aria-label="График настроения за последние семь дней"
+                        >
+                            <g class="chart-grid">
+                                <line x1="20" y1="30" x2="680" y2="30"/>
+                                <line x1="20" y1="90" x2="680" y2="90"/>
+                                <line x1="20" y1="150" x2="680" y2="150"/>
+                                <line x1="20" y1="210" x2="680" y2="210"/>
+
+                                <line x1="20" y1="30" x2="20" y2="210"/>
+                                <line x1="130" y1="30" x2="130" y2="210"/>
+                                <line x1="240" y1="30" x2="240" y2="210"/>
+                                <line x1="350" y1="30" x2="350" y2="210"/>
+                                <line x1="460" y1="30" x2="460" y2="210"/>
+                                <line x1="570" y1="30" x2="570" y2="210"/>
+                                <line x1="680" y1="30" x2="680" y2="210"/>
+                            </g>
+
+                            <polyline
+                                id="moodLine"
+                                points=""
+                                class="chart-line"
+                            />
+
+                            <g id="chartPoints"></g>
+                        </svg>
+
+                        <div class="chart-dates" id="chartDates"></div>
+                    </div>
+
+                </div>
+
+                <p class="chart-empty" id="chartEmpty">
+                    Здесь появится история твоего настроения после записей в дневнике ♡
+                </p>
+
+            </section>
+
+            <!-- ЧАСТЫЕ ЭМОЦИИ -->
+            <aside class="mood-summary">
+
+                <h2>Частые эмоции</h2>
+
+                <div class="emotion-list">
+
+                    <div class="emotion-item">
+                        <span class="emotion-face happy">☺</span>
+                        <div class="emotion-info">
+                            <span>Счастливое</span>
+                            <strong id="happyPercent">0%</strong>
+                        </div>
+                    </div>
+
+                    <div class="emotion-item">
+                        <span class="emotion-face calm">☻</span>
+                        <div class="emotion-info">
+                            <span>Спокойное</span>
+                            <strong id="calmPercent">0%</strong>
+                        </div>
+                    </div>
+
+                    <div class="emotion-item">
+                        <span class="emotion-face sad">☹</span>
+                        <div class="emotion-info">
+                            <span>Грустное</span>
+                            <strong id="sadPercent">0%</strong>
+                        </div>
+                    </div>
+
+                    <div class="emotion-item">
+                        <span class="emotion-face angry">☹</span>
+                        <div class="emotion-info">
+                            <span>Злое и другое</span>
+                            <strong id="otherPercent">0%</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+        <div class="statistics-bottom">
+            <a href="diary.html" class="statistics-save">
+                Сохранить запись ♡
+            </a>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="/js/statistics.js"></script>
+<script src="js/back-to-profile.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Capsule — Дневник</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/diary.css">
+    <link rel="stylesheet" href="css/back-to-profile.css">
+</head>
+<body>
+
+<main class="diary-page">
+    <img src="/images/image%209%20(1).png" class="diary-background" alt="">
+
+    <header class="header">
+        <a href="index.html" class="logo"><img src="/images/image%209.png" alt="Time Capsule" class="logo-image"></a>
+        <nav class="navigation">
+            <a href="index.html" class="nav-link">Главная</a>
+            <a href="diary.html" class="nav-link active">Дневник</a>
+            <a href="capsules.html" class="nav-link">Капсулы</a>
+            <a href="calendar.html" class="nav-link">Календарь</a>
+            <a href="statistics.html" class="nav-link">Настроение</a>
+        </nav>
+        <div class="header-actions">
+            <a href="profile.html" class="icon-button" aria-label="Профиль">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20C5.5 16.5 8.1 14.5 12 14.5C15.9 14.5 18.5 16.5 19 20"></path><circle cx="12" cy="12" r="10"></circle></svg>
+            </a>
+        </div>
+    </header>
+
+    <section class="diary-slider-container">
+        <button class="slider-arrow prev" id="prevEntry"><i class="fas fa-chevron-left"></i></button>
+        <div class="diary-slide" id="diarySlide"></div>
+        <button class="slider-arrow next" id="nextEntry"><i class="fas fa-chevron-right"></i></button>
+    </section>
+    
+    <div class="slider-actions" id="sliderActions" style="display: none;">
+        <button class="edit-entry" id="editEntry">Редактировать запись</button>
+    </div>
+
+    <div class="edit-modal" id="editModal">
+        <div class="edit-modal-content">
+            <button class="modal-close" id="closeModal">×</button>
+            <h2 id="modalTitle">Редактировать запись ♡</h2>
+            <p id="modalDate" style="color:#b9979d; margin-bottom: 15px;"></p>
+            <textarea id="entryEditor"></textarea>
+            <button class="save-entry" id="saveEntry">Сохранить изменения</button>
+        </div>
+    </div>
+
+</main>
+
+<script src="js/api.js"></script>
+<script src="/js/diary.js"></script>
+<script src="js/back-to-profile.js"></script>
+</body>
+</html>

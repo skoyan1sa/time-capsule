@@ -1,0 +1,585 @@
+
+/* ===== ОСНОВА СТРАНИЦЫ ===== */
+
+.calendar-page {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+    background: #10080b;
+    color: #ead4d7;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* ===== ФОН ===== */
+
+.calendar-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ===== ШАПКА ===== */
+
+.calendar-page .header {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+}
+
+/* ===== ПОИСК ===== */
+
+.calendar-page .search-panel {
+    position: relative;
+    z-index: 10;
+}
+
+/* ===== ОСНОВНОЕ СОДЕРЖИМОЕ ===== */
+
+.calendar-content {
+    position: relative;
+    z-index: 1;
+    width: min(1440px, 92%);
+    margin: 0 auto;
+    padding: 35px 0 55px;
+}
+
+/* ===== ЗАГОЛОВОК ===== */
+
+.calendar-heading {
+    margin-bottom: 28px;
+}
+
+.calendar-heading h1 {
+    margin: 0 0 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 500;
+    color: #e0b5bd;
+}
+
+.calendar-heading h1 span {
+    color: #c47d91;
+}
+
+.calendar-heading p {
+    margin: 0;
+    font-size: 17px;
+    color: #d0b8bd;
+}
+
+/* ===== РАСПОЛОЖЕНИЕ БЛОКОВ ===== */
+
+.calendar-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.85fr) minmax(500px, 1.7fr);
+    gap: 28px;
+    align-items: stretch;
+}
+
+/* ===== КАЛЕНДАРЬ ===== */
+
+.calendar-widget,
+.entry-editor {
+    background: rgba(23, 12, 17, 0.88);
+    border: 1px solid rgba(190, 125, 145, 0.48);
+    border-radius: 17px;
+    backdrop-filter: blur(8px);
+}
+
+.calendar-widget {
+    padding: 22px;
+    align-self: start;
+}
+
+.month-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.month-header h2 {
+    margin: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 500;
+    color: #e5c2c8;
+}
+
+.month-arrow {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    color: #c88b9b;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    text-align: center;
+}
+
+.weekdays {
+    margin-bottom: 12px;
+    color: #c99ca6;
+    font-size: 14px;
+}
+
+.calendar-days {
+    gap: 8px 4px;
+}
+
+.calendar-days button {
+    min-width: 0;
+    aspect-ratio: 1;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: #e3cbd0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.calendar-days button:hover {
+    background: rgba(172, 91, 117, 0.25);
+    border-color: #a96b7e;
+}
+
+.calendar-days button.active,
+.calendar-days button.selected {
+    background: #94566b;
+    color: #fff0f2;
+}
+
+.calendar-days button.has-entry {
+    border-color: #b9788e;
+}
+
+.calendar-legend {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 23px;
+    color: #cbaab1;
+    font-size: 14px;
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #bd788d;
+}
+
+/* ===== РЕДАКТОР ЗАПИСИ ===== */
+
+.entry-editor {
+    padding: 25px;
+    min-width: 0;
+}
+
+.entry-date-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(190, 125, 145, 0.3);
+}
+
+.entry-date-row h2 {
+    margin: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 500;
+    color: #e6c2c9;
+}
+
+.entry-edit-icon {
+    color: #c58b9a;
+    font-size: 20px;
+}
+
+.entry-more {
+    margin-left: auto;
+    border: none;
+    background: transparent;
+    color: #d29baa;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* ===== НАСТРОЕНИЕ ===== */
+
+.mood-picker {
+    margin: 22px 0;
+}
+
+.mood-picker > p {
+    margin: 0 0 18px;
+    color: #ddc2c8;
+    font-size: 17px;
+}
+
+.mood-options {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.mood-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 3px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    color: #d9b6bf;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.mood-option span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border: 1px solid #ad7183;
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+.mood-option small {
+    font-size: 12px;
+    text-align: center;
+}
+
+.mood-option:hover,
+.mood-option.active {
+    background: rgba(165, 91, 116, 0.2);
+    border-color: #a96b7e;
+}
+
+/* ===== ТЕКСТ ЗАПИСИ ===== */
+
+.entry-textarea {
+    display: block;
+    width: 100%;
+    min-height: 155px;
+    resize: vertical;
+    box-sizing: border-box;
+    padding: 17px;
+    border: 1px solid rgba(185, 119, 140, 0.35);
+    border-radius: 12px;
+    outline: none;
+    background: rgba(15, 8, 12, 0.65);
+    color: #f0dce0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+}
+
+.entry-textarea::placeholder {
+    color: #a98690;
+}
+
+.entry-textarea:focus {
+    border-color: #bd8193;
+}
+
+/* ===== ФОТО И СОХРАНЕНИЕ ===== */
+
+.entry-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.photo-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 75px;
+    flex: 1;
+    border: 1px dashed #a66d80;
+    border-radius: 12px;
+    color: #d4aab5;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.photo-upload-icon {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.photo-upload small {
+    margin-top: 4px;
+    color: #a98690;
+    font-size: 11px;
+}
+
+.save-entry {
+    padding: 14px 25px;
+    border: 1px solid #bd8193;
+    border-radius: 30px;
+    background: #87485e;
+    color: #fff0f2;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.save-entry:hover {
+    background: #a65e76;
+}
+
+.photo-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.photo-preview img {
+    width: 115px;
+    height: 100px;
+    object-fit: cover;
+    border: 1px solid #966071;
+    border-radius: 10px;
+}
+
+.save-message {
+    color: #d6a7b3;
+    font-size: 14px;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+
+@media (max-width: 850px) {
+    .calendar-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-content {
+        width: 94%;
+    }
+}
+
+@media (max-width: 550px) {
+    .calendar-heading h1 {
+        font-size: 34px;
+    }
+
+    .mood-options {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .entry-bottom {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .entry-date-row h2 {
+        font-size: 24px;
+    }
+}
+/* ===== ИСПРАВЛЕНИЕ ПРОПОРЦИЙ БЛОКА ЗАПИСИ ===== */
+
+.calendar-layout {
+    align-items: stretch;
+    gap: 26px;
+}
+
+.entry-editor {
+    min-height: 560px;
+    padding: 30px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    box-sizing: border-box;
+}
+
+/* Дата записи */
+.entry-date-row {
+    margin-bottom: 0;
+    padding-bottom: 18px;
+}
+
+/* Выбор настроения */
+.mood-picker {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.mood-picker > p {
+    margin-bottom: 22px;
+    font-size: 16px;
+}
+
+.mood-options {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.mood-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 68px;
+}
+
+.mood-option span {
+    font-size: 23px;
+}
+
+.mood-option small {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Поле для текста */
+.entry-textarea {
+    width: 100%;
+    min-height: 160px;
+    resize: vertical;
+    box-sizing: border-box;
+    padding: 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Нижняя часть с фотографиями и кнопкой */
+.entry-bottom {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 0;
+}
+
+.photo-upload {
+    min-height: 88px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    box-sizing: border-box;
+}
+
+.save-entry {
+    min-height: 52px;
+    padding: 0 26px;
+    white-space: nowrap;
+}
+
+/* Предпросмотр фотографий */
+.photo-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 0;
+}
+
+/* Чтобы блоки не сжимались */
+.entry-editor > * {
+    flex-shrink: 0;
+}
+
+/* Адаптация под небольшой экран */
+@media (max-width: 900px) {
+    .calendar-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .entry-editor {
+        min-height: auto;
+    }
+
+    .mood-options {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .entry-bottom {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+/* ===== ИСПРАВЛЕННОЕ ВЫДЕЛЕНИЕ НАСТРОЕНИЯ ===== */
+
+/* Сама кнопка — без дополнительной рамки */
+.mood-options .mood-option {
+    border: 1px solid transparent;
+    background: transparent;
+    outline: none;
+    box-shadow: none;
+    transform: none;
+    transition: none;
+}
+
+/* Убираем выделение всей кнопки при наведении */
+.mood-options .mood-option:hover,
+.mood-options .mood-option:focus,
+.mood-options .mood-option:focus-visible,
+.mood-options .mood-option.selected {
+    border-color: transparent;
+    background: transparent;
+    outline: none;
+    box-shadow: none;
+}
+
+/* Единственный круг вокруг смайлика */
+.mood-options .mood-option span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+
+    border: 1px solid #ad7183;
+    border-radius: 50%;
+
+    background: transparent;
+    color: #d9b6bf;
+
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+/* Наведение мышки — подсвечивается только круг */
+.mood-options .mood-option:hover span {
+    background: rgba(165, 91, 116, 0.2);
+    border-color: #d18ba0;
+}
+
+/* Выбранное настроение */
+.mood-options .mood-option.selected span {
+    background: #87485e;
+    border-color: #d18ba0;
+    color: #fff0f2;
+}

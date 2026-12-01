@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — Time Capsule</title>
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/back-to-profile.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">
+        <img src="/images/image%209.png" alt="Time Capsule">
+    </a>
+
+    <nav class="navigation">
+        <a href="index.html">Главная</a>
+        <a href="diary.html">Дневник</a>
+        <a href="capsules.html">Капсулы</a>
+        <a href="calendar.html">Календарь</a>
+        <a href="statistics.html">Настроение</a>
+    </nav>
+
+    <div class="header-actions">
+        <a href="profile.html" class="profile-icon">♙</a>
+    </div>
+</header>
+
+<main class="auth-page">
+
+    <div class="auth-decoration left-decoration">✧</div>
+    <div class="auth-decoration right-decoration">♡</div>
+
+    <section class="auth-card">
+
+        <div class="auth-symbol">⌛</div>
+
+        <p class="eyebrow">СНОВА РАДЫ ТЕБЯ ВИДЕТЬ</p>
+        <h1>С возвращением</h1>
+        <p class="auth-description">
+            Твоё маленькое пространство воспоминаний ждёт тебя.
+        </p>
+
+        <form id="loginForm">
+
+            <label for="loginEmail">Электронная почта</label>
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="example@mail.com"
+                required
+            >
+
+            <label for="loginPassword">Пароль</label>
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Введи пароль"
+                required
+            >
+
+            <button type="submit" class="auth-submit">Войти</button>
+
+            <p class="auth-message" id="authMessage"></p>
+
+        </form>
+
+        <div class="auth-divider"></div>
+
+        <p class="auth-switch">
+            Ещё нет аккаунта?
+            <a href="register.html">Создать аккаунт</a>
+        </p>
+
+        <a href="index.html" class="home-link">← Вернуться на главную</a>
+
+    </section>
+</main>
+<script>
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get('from') === 'profile') {
+        const backButton = document.createElement('a');
+
+        backButton.href = 'profile.html';
+        backButton.className = 'statistics-back-button';
+        backButton.textContent = '← Назад к профилю';
+
+        backButton.style.cssText = `
+            position: fixed;
+            top: 85px;
+            left: 230px;
+            z-index: 20;
+            color: #d5aab8;
+            text-decoration: none;
+            font-family: Montserrat, sans-serif;
+            font-size: 12px;
+            padding: 10px 16px;
+            background: #291923;
+            border: 1px solid #704352;
+            border-radius: 25px;
+        `;
+
+        document.body.appendChild(backButton);
+    }
+</script>
+<script src="js/auth.js"></script>
+<script src="js/back-to-profile.js"></script>
+</body>
+</html>

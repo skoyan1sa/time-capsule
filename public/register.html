@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация — Time Capsule</title>
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/back-to-profile.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">
+        <img src="/images/image%209.png" alt="Time Capsule">
+    </a>
+
+    <nav class="navigation">
+        <a href="index.html">Главная</a>
+        <a href="diary.html">Дневник</a>
+        <a href="capsules.html">Капсулы</a>
+        <a href="calendar.html">Календарь</a>
+        <a href="statistics.html">Настроение</a>
+    </nav>
+
+    <div class="header-actions">
+        <a href="profile.html" class="profile-icon">♙</a>
+    </div>
+</header>
+
+<main class="auth-page">
+
+    <div class="auth-decoration left-decoration">✧</div>
+    <div class="auth-decoration right-decoration">♡</div>
+
+    <section class="auth-card register-card">
+
+        <div class="auth-symbol">✉</div>
+
+        <p class="eyebrow">НАЧНИ СВОЮ ИСТОРИЮ</p>
+        <h1>Создать аккаунт</h1>
+        <p class="auth-description">
+            Создай собственное место для мыслей, фотографий и воспоминаний.
+        </p>
+
+        <form id="registerForm">
+
+            <label for="registerName">Твоё имя</label>
+            <input
+                type="text"
+                id="registerName"
+                placeholder="Как тебя зовут?"
+                maxlength="30"
+                required
+            >
+
+            <label for="registerEmail">Электронная почта</label>
+            <input
+                type="email"
+                id="registerEmail"
+                placeholder="example@mail.com"
+                required
+            >
+
+            <label for="registerPassword">Пароль</label>
+            <input
+                type="password"
+                id="registerPassword"
+                placeholder="Придумай пароль"
+                minlength="8"
+                required
+            >
+
+            <label for="repeatPassword">Повтори пароль</label>
+            <input
+                type="password"
+                id="repeatPassword"
+                placeholder="Повтори пароль"
+                minlength="8"
+                required
+            >
+
+            <button type="submit" class="auth-submit">
+                Создать аккаунт
+            </button>
+
+            <p class="auth-message" id="registerMessage"></p>
+
+        </form>
+
+        <div class="auth-divider"></div>
+
+        <p class="auth-switch">
+            Уже есть аккаунт?
+            <a href="login.html">Войти</a>
+        </p>
+
+        <a href="index.html" class="home-link">← Вернуться на главную</a>
+
+    </section>
+</main>
+<script>
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get('from') === 'profile') {
+        const backButton = document.createElement('a');
+
+        backButton.href = 'profile.html';
+        backButton.className = 'statistics-back-button';
+        backButton.textContent = '← Назад к профилю';
+
+        backButton.style.cssText = `
+            position: fixed;
+            top: 85px;
+            left: 230px;
+            z-index: 20;
+            color: #d5aab8;
+            text-decoration: none;
+            font-family: Montserrat, sans-serif;
+            font-size: 12px;
+            padding: 10px 16px;
+            background: #291923;
+            border: 1px solid #704352;
+            border-radius: 25px;
+        `;
+
+        document.body.appendChild(backButton);
+    }
+</script>
+<script src="js/auth.js"></script>
+<script src="js/back-to-profile.js"></script>
+</body>
+</html>

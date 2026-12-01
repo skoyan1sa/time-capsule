@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Time Capsule — Мои капсулы</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/capsules.css">
+    <link rel="stylesheet" href="css/back-to-profile.css">
+</head>
+
+<body>
+
+<main class="capsules-page">
+
+    <!-- ФОН -->
+    <img
+        src="/images/image%2013%20(1).png"
+        class="capsules-background"
+        alt=""
+    >
+
+    <!-- ШАПКА -->
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            <img
+                src="/images/image%209.png"
+                alt="Time Capsule"
+                class="logo-image"
+            >
+        </a>
+
+        <nav class="navigation">
+            <a href="index.html" class="nav-link">Главная</a>
+            <a href="diary.html" class="nav-link">Дневник</a>
+            <a href="capsules.html" class="nav-link active">Капсулы</a>
+            <a href="/calendar.html" class="nav-link">Календарь</a>
+            <a href="statistics.html" class="nav-link">Настроение</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <button class="icon-button" id="searchButton" aria-label="Поиск">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                    <path d="M16 16L21 21"></path>
+                </svg>
+            </button>
+
+            <a href="profile.html" class="icon-button" aria-label="Профиль">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="8" r="3.5"></circle>
+                    <path d="M5 20C5.5 16.5 8.1 14.5 12 14.5C15.9 14.5 18.5 16.5 19 20"></path>
+                    <circle cx="12" cy="12" r="10"></circle>
+                </svg>
+            </a>
+
+        </div>
+    </header>
+
+    <!-- ПОИСК -->
+    <div class="search-panel" id="searchPanel">
+        <input type="text" placeholder="Найти капсулу...">
+        <button id="closeSearch" aria-label="Закрыть поиск">×</button>
+    </div>
+
+    <!-- СОДЕРЖИМОЕ -->
+    <section class="capsules-content">
+
+        <div class="capsules-heading">
+            <h1>Мои капсулы <span>♡</span></h1>
+            <p>Письма, которые ты оставляешь себе в будущем.</p>
+        </div>
+
+        <div class="capsules-grid" id="capsulesGrid">
+
+            <!-- СОЗДАНИЕ НОВОЙ КАПСУЛЫ -->
+            <button class="create-capsule" id="createCapsule">
+
+                <span class="create-plus">+</span>
+
+                <span class="create-text">
+                    Создать<br>
+                    новую капсулу
+                </span>
+
+            </button>
+
+            <!-- ПЕРВАЯ КАПСУЛА -->
+            <article class="capsule-card">
+
+                <div class="envelope-image">
+                    <img src="/images/convert.png" alt="Конверт">
+                </div>
+
+                <div class="capsule-info">
+
+                    <h2>Письмо себе<br>в 2027 году</h2>
+
+                    <p class="capsule-status">Откроется через</p>
+
+                    <p class="capsule-countdown">72 дня</p>
+
+                    <button
+                        class="capsule-open"
+                        data-title="Письмо себе в 2027 году"
+                        data-message="Здесь будет твоё письмо себе в будущее."
+                        data-date="2027-02-05"
+                    >
+                        Посмотреть
+                    </button>
+
+                </div>
+
+            </article>
+
+            <!-- ВТОРАЯ КАПСУЛА -->
+            <article class="capsule-card">
+
+                <div class="envelope-image">
+                    <img src="/images/convert.png" alt="Конверт">
+                </div>
+
+                <div class="capsule-info">
+
+                    <h2>Письмо себе<br>в 2028 году</h2>
+
+                    <p class="capsule-status">Откроется через</p>
+
+                    <p class="capsule-countdown">1 год</p>
+
+                    <button
+                        class="capsule-open"
+                        data-title="Письмо себе в 2028 году"
+                        data-message="Здесь будет твоё письмо себе в будущее."
+                        data-date="2028-01-01"
+                    >
+                        Посмотреть
+                    </button>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- ОКНО СОЗДАНИЯ КАПСУЛЫ -->
+    <div class="capsule-modal" id="createModal">
+
+        <div class="capsule-modal-content">
+
+            <button class="modal-close" id="closeCreateModal">×</button>
+
+            <div class="modal-envelope">
+                <img src="/images/convert.png" alt="">
+            </div>
+
+            <h2>Новое письмо в будущее ♡</h2>
+
+            <p class="modal-description">
+                Напиши себе то, что захочешь прочитать однажды.
+            </p>
+
+            <form id="capsuleForm">
+
+                <label for="capsuleTitle">Название письма</label>
+
+                <input
+                    type="text"
+                    id="capsuleTitle"
+                    placeholder="Например, письмо себе через год"
+                    maxlength="80"
+                    required
+                >
+
+                <label for="capsuleMessage">Твоё письмо</label>
+
+                <textarea
+                    id="capsuleMessage"
+                    placeholder="О чём ты хочешь рассказать себе в будущем?"
+                    rows="6"
+                    required
+                ></textarea>
+
+                <label for="capsuleDate">Дата открытия</label>
+
+                <input
+                    type="date"
+                    id="capsuleDate"
+                    required
+                >
+
+                <button type="submit" class="create-submit">
+                    Запечатать письмо ♡
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- ОКНО ПРОСМОТРА -->
+    <div class="capsule-modal" id="viewModal">
+
+        <div class="capsule-modal-content view-modal-content">
+
+            <button class="modal-close" id="closeViewModal">×</button>
+
+            <div class="modal-envelope">
+                <img src="/images/convert.png" alt="">
+            </div>
+
+            <h2 id="viewTitle">Письмо себе</h2>
+
+            <p class="modal-description" id="viewDate"></p>
+
+            <div class="locked-message" id="lockedMessage">
+                Это письмо пока запечатано.
+                Оно откроется в назначенную дату ♡
+            </div>
+
+            <div class="view-message" id="viewMessage"></div>
+
+        </div>
+
+    </div>
+
+</main>
+<script>
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get('from') === 'profile') {
+        const backButton = document.createElement('a');
+
+        backButton.href = 'profile.html';
+        backButton.className = 'statistics-back-button';
+        backButton.textContent = '← Назад к профилю';
+
+        backButton.style.cssText = `
+            position: fixed;
+            top: 85px;
+            left: 230px;
+            z-index: 20;
+            color: #d5aab8;
+            text-decoration: none;
+            font-family: Montserrat, sans-serif;
+            font-size: 12px;
+            padding: 10px 16px;
+            background: #291923;
+            border: 1px solid #704352;
+            border-radius: 25px;
+        `;
+
+        document.body.appendChild(backButton);
+    }
+</script>
+<script src="/js/capsules.js"></script>
+<script src="js/back-to-profile.js"></script>
+
+</body>
+</html>

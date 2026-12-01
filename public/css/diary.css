@@ -1,0 +1,1188 @@
+
+/* ==========================================
+   ОСНОВА СТРАНИЦЫ
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    background: #160F12;
+    color: #E8DCD5;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.diary-page {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ФОНОВОЕ ИЗОБРАЖЕНИЕ */
+
+.diary-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ==========================================
+   ШАПКА
+========================================== */
+
+.diary-page .header {
+    position: relative;
+    z-index: 10;
+
+    width: 100%;
+    height: 76px;
+    min-height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 35px;
+
+    background: #100A0C;
+    border-bottom: 1px solid rgba(201, 157, 165, 0.25);
+}
+
+.diary-page .logo {
+    width: 270px;
+    height: 100%;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+
+    text-decoration: none;
+}
+
+.diary-page .logo-image {
+    display: block;
+    width: 270px;
+    height: 72px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.diary-page .navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 38px;
+}
+
+.diary-page .nav-link {
+    color: #D6C1C2;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 400;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.diary-page .nav-link:hover,
+.diary-page .nav-link.active {
+    color: #E7B9C1;
+    text-shadow: 0 0 9px rgba(201, 157, 165, 0.5);
+}
+
+.diary-page .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 13px;
+    min-width: 105px;
+}
+
+.diary-page .icon-button {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(201, 157, 165, 0.55);
+    border-radius: 50%;
+
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.diary-page .icon-button svg {
+    width: 20px;
+    height: 20px;
+    stroke: #D8AEB5;
+    stroke-width: 1.5;
+}
+
+/* ПОИСК */
+
+.diary-page .search-panel {
+    position: absolute;
+    z-index: 15;
+    top: 88px;
+    right: 35px;
+
+    display: none;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 15px;
+
+    background: rgba(29, 17, 23, 0.97);
+    border: 1px solid #A87580;
+    border-radius: 10px;
+}
+
+.diary-page .search-panel.visible {
+    display: flex;
+}
+
+.diary-page .search-panel input {
+    width: 230px;
+    padding: 8px;
+    border: none;
+    outline: none;
+    color: #E8DCD5;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.diary-page .search-panel button {
+    color: #C99DA5;
+    background: none;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* ==========================================
+   ОСНОВНОЕ РАСПОЛОЖЕНИЕ
+========================================== */
+
+.diary-content {
+    position: relative;
+    z-index: 2;
+
+    flex: 1;
+    min-height: calc(100vh - 76px);
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(220px, 0.8fr)
+        minmax(480px, 1.7fr)
+        minmax(300px, 1fr);
+
+    gap: 30px;
+    align-items: center;
+
+    padding: 35px 3.5%;
+}
+
+/* ==========================================
+   ЛЕВАЯ КОЛОНКА
+========================================== */
+
+.diary-photo-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-memory-photo {
+    position: relative;
+
+    width: 100%;
+    max-width: 260px;
+    height: 380px;
+
+    padding: 12px;
+
+    background: #C5A0A2;
+    border: 1px solid #E0B8C0;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.4),
+        0 0 15px rgba(201, 157, 165, 0.12);
+
+    transform: rotate(-1deg);
+}
+
+.photo-placeholder {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #160F12;
+}
+
+.photo-placeholder > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background: rgba(15, 8, 12, 0.35);
+    color: #F0D8DC;
+}
+
+.photo-overlay span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 65px;
+    color: #E4B7C1;
+}
+
+.photo-overlay p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-style: italic;
+    line-height: 1.2;
+}
+
+.photo-heart {
+    position: absolute;
+    right: 25px;
+    bottom: 25px;
+    color: #A65E70;
+    font-size: 40px;
+    pointer-events: none;
+}
+
+.photo-caption {
+    margin-top: 23px;
+    color: #D0A9B0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    text-align: center;
+}
+
+/* ==========================================
+   ЦЕНТРАЛЬНАЯ КОЛОНКА
+========================================== */
+
+.diary-entry {
+    min-width: 0;
+    min-height: 490px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+.entry-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.entry-date {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.entry-date h1 {
+    margin: 0;
+    color: #E0B6BD;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 39px;
+    font-weight: 500;
+}
+
+.date-separator {
+    color: #A87580;
+    font-size: 20px;
+}
+
+.mood-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 7px 13px;
+
+    color: #E0C3C5;
+    font-size: 14px;
+
+    border: 1px solid rgba(201, 157, 165, 0.5);
+    border-radius: 30px;
+
+    background: rgba(49, 28, 37, 0.65);
+}
+
+.mood-face {
+    font-size: 17px;
+}
+
+.entry-more {
+    background: none;
+    border: none;
+    color: #C99DA5;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.entry-divider {
+    width: 100%;
+    height: 1px;
+    margin: 15px 0;
+    background: rgba(201, 157, 165, 0.3);
+}
+
+.entry-text {
+    color: #E0CDCA;
+    font-size: 19px;
+    line-height: 1.9;
+}
+
+.entry-text p {
+    max-width: 700px;
+    margin: 0;
+}
+
+/* ==========================================
+   ТРИ ФОТОГРАФИИ
+========================================== */
+
+.entry-photos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 25px;
+}
+
+.memory-image {
+    height: 180px;
+    overflow: hidden;
+
+    border: 1px solid rgba(201, 157, 165, 0.6);
+    border-radius: 10px;
+
+    background: #160F12;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+
+    transition: 0.3s;
+}
+
+.memory-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.memory-image:hover {
+    border-color: #D6A5AF;
+    transform: translateY(-4px);
+}
+
+.memory-image:hover img {
+    transform: scale(1.06);
+}
+
+.entry-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+
+    color: #B9979D;
+    font-size: 13px;
+}
+
+.edit-entry {
+    background: none;
+    border: none;
+    color: #D5A3AA;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.edit-entry:hover {
+    color: #F2CFD5;
+}
+
+/* ==========================================
+   ПРАВАЯ КОЛОНКА
+========================================== */
+
+.diary-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+.sidebar-card {
+    padding: 20px;
+
+    background: rgba(27, 15, 21, 0.88);
+    border: 1px solid rgba(183, 124, 137, 0.45);
+    border-radius: 17px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(5px);
+}
+
+.sidebar-card h2 {
+    margin: 0 0 18px;
+
+    color: #D8B2B7;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+/* СТАТИСТИКА */
+
+.chart {
+    height: 110px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 13px;
+
+    padding: 5px 4px 0;
+    border-bottom: 1px solid rgba(201, 157, 165, 0.3);
+}
+
+.chart-column {
+    height: 100%;
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.chart-bar {
+    width: 100%;
+    max-width: 22px;
+    min-height: 5px;
+
+    border-radius: 5px 5px 0 0;
+    background: linear-gradient(180deg, #A75F76, #673647);
+}
+
+.chart-column span {
+    color: #B9949D;
+    font-size: 10px;
+}
+
+/* ДИАГРАММА НАСТРОЕНИЯ */
+
+.mood-stat-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.mood-donut {
+    position: relative;
+
+    width: 125px;
+    height: 125px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #A9657C 0% 40%,
+        #754052 40% 70%,
+        #C99DA5 70% 85%,
+        #51303B 85% 100%
+    );
+}
+
+.mood-donut::after {
+    content: "";
+    position: absolute;
+    inset: 24px;
+    border-radius: 50%;
+    background: #21131A;
+}
+
+.mood-legend {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mood-legend div {
+    display: grid;
+    grid-template-columns: 9px 1fr auto;
+    align-items: center;
+    gap: 7px;
+
+    color: #D0B8B8;
+    font-size: 12px;
+}
+
+.mood-legend b {
+    color: #D6AAB2;
+    font-weight: 400;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    display: block;
+    border-radius: 50%;
+}
+
+.legend-dot.happy { background: #A9657C; }
+.legend-dot.calm { background: #754052; }
+.legend-dot.sad { background: #C99DA5; }
+.legend-dot.other { background: #51303B; }
+
+/* ЦИТАТА */
+
+.diary-quote {
+    padding: 17px;
+
+    border: 1px solid rgba(183, 124, 137, 0.4);
+    border-radius: 14px;
+
+    background: rgba(27, 15, 21, 0.82);
+    color: #D2AAB2;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* ==========================================
+   ОКНО РЕДАКТИРОВАНИЯ
+========================================== */
+
+.edit-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(8, 5, 7, 0.8);
+    backdrop-filter: blur(7px);
+}
+
+.edit-modal.visible {
+    display: flex;
+}
+
+.edit-modal-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 600px;
+
+    padding: 35px;
+
+    background: #21131A;
+    border: 1px solid #A87580;
+    border-radius: 18px;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+}
+
+.edit-modal-content h2 {
+    margin: 0 0 20px;
+
+    color: #D6A5AF;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 500;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+
+    background: none;
+    border: none;
+    color: #D6A5AF;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.edit-modal textarea {
+    width: 100%;
+    min-height: 180px;
+    padding: 15px;
+    resize: vertical;
+
+    background: #160F12;
+    border: 1px solid rgba(201, 157, 165, 0.45);
+    border-radius: 10px;
+
+    color: #E8DCD5;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    outline: none;
+}
+
+.save-entry {
+    margin-top: 18px;
+    padding: 13px 22px;
+
+    background: linear-gradient(135deg, #9B596B, #713B4E);
+    border: 1px solid rgba(224, 174, 185, 0.6);
+    border-radius: 30px;
+
+    color: #F1DFE0;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* ==========================================
+   АДАПТАЦИЯ ПОД ЭКРАН
+========================================== */
+
+@media (max-width: 1250px) {
+    .diary-content {
+        grid-template-columns:
+            minmax(180px, 0.7fr)
+            minmax(380px, 1.5fr)
+            minmax(270px, 1fr);
+
+        gap: 20px;
+        padding: 25px 2%;
+    }
+
+    .main-memory-photo {
+        height: 330px;
+    }
+
+    .memory-image {
+        height: 145px;
+    }
+
+    .entry-date h1 {
+        font-size: 32px;
+    }
+
+    .mood-donut {
+        width: 100px;
+        height: 100px;
+    }
+
+    .mood-donut::after {
+        inset: 20px;
+    }
+}
+
+@media (max-width: 900px) {
+    .diary-page {
+        overflow: visible;
+    }
+
+    .diary-page .header {
+        height: auto;
+        min-height: 76px;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 18px;
+    }
+
+    .diary-page .navigation {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding: 8px 0;
+    }
+
+    .diary-content {
+        min-height: auto;
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 25px;
+        padding: 30px 20px;
+    }
+
+    .diary-photo-column {
+        grid-column: 1;
+    }
+
+    .diary-entry {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        min-height: auto;
+        gap: 20px;
+    }
+
+    .diary-sidebar {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .main-memory-photo {
+        height: 280px;
+    }
+}
+
+@media (max-width: 600px) {
+    .diary-content {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .diary-photo-column {
+        width: 100%;
+    }
+
+    .main-memory-photo {
+        max-width: 260px;
+        width: 100%;
+    }
+
+    .entry-photos {
+        gap: 8px;
+    }
+
+    .memory-image {
+        height: 105px;
+    }
+
+    .entry-date h1 {
+        font-size: 28px;
+    }
+
+    .diary-sidebar {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   ИСПРАВЛЕНИЕ ЛЕВОГО БЛОКА ДНЕВНИКА
+   ========================================== */
+
+/* Левая колонка */
+.diary-page .diary-content .diary-photo-column {
+    width: 100%;
+    min-width: 0;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 18px;
+    overflow: visible;
+}
+
+/* Рамка фотографии */
+.diary-page .diary-content .main-memory-photo {
+    position: relative !important;
+    display: block !important;
+
+    width: 250px !important;
+    min-width: 250px !important;
+    max-width: 250px !important;
+
+    height: 370px !important;
+    min-height: 370px !important;
+    max-height: 370px !important;
+
+    padding: 11px !important;
+    margin: 0 auto !important;
+
+    background: #C99DA5 !important;
+    border: 1px solid #E4BEC5 !important;
+
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+
+    transform: rotate(-1deg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Внутренняя область фотографии */
+.diary-page .diary-content .main-memory-photo .photo-placeholder {
+    position: absolute !important;
+    inset: 11px !important;
+
+    width: auto !important;
+    height: auto !important;
+
+    display: block !important;
+    overflow: hidden !important;
+    background: #160F12 !important;
+}
+
+/* Сама фотография */
+.diary-page .diary-content .main-memory-photo .photo-placeholder > img {
+    position: absolute !important;
+    inset: 0 !important;
+
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    object-fit: cover !important;
+    object-position: center !important;
+}
+
+/* Затемнение и надпись поверх фото */
+.diary-page .diary-content .main-memory-photo .photo-overlay {
+    position: absolute !important;
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 15px;
+    box-sizing: border-box !important;
+
+    background: rgba(15, 8, 12, 0.35) !important;
+    color: #F0D8DC !important;
+    text-align: center !important;
+    z-index: 2;
+}
+
+.diary-page .diary-content .main-memory-photo .photo-overlay span {
+    display: block !important;
+    margin-bottom: 5px;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 58px !important;
+    line-height: 1;
+}
+
+.diary-page .diary-content .main-memory-photo .photo-overlay p {
+    margin: 8px 0 !important;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px !important;
+    line-height: 1.2 !important;
+    font-style: italic;
+}
+
+/* Сердечко внутри рамки */
+.diary-page .diary-content .main-memory-photo .photo-heart {
+    position: absolute !important;
+    z-index: 3;
+
+    right: 23px !important;
+    bottom: 23px !important;
+
+    font-size: 35px;
+    color: #D17A91;
+    pointer-events: none;
+}
+
+/* Подпись под фотографией */
+.diary-page .diary-content .diary-photo-column .photo-caption {
+    width: 100%;
+    max-width: 290px;
+
+    margin: 5px 0 0 !important;
+
+    color: #D0A9B0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.3;
+    text-align: center;
+}
+
+/* Не растягивать левую колонку на маленьких экранах */
+@media (max-width: 900px) {
+    .diary-page .diary-content .main-memory-photo {
+        width: 220px !important;
+        min-width: 220px !important;
+        max-width: 220px !important;
+        height: 320px !important;
+        min-height: 320px !important;
+        max-height: 320px !important;
+    }
+}
+/* --- НОВЫЙ СПИСОК ЗАПИСЕЙ --- */
+.diary-content-new {
+    position: relative;
+    z-index: 2;
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+.diary-heading {
+    margin-bottom: 30px;
+}
+
+.diary-heading h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    color: #e0b5bd;
+    margin: 0 0 5px;
+}
+
+.diary-heading h1 span {
+    color: #c47d91;
+}
+
+.diary-heading p {
+    color: #d0b8bd;
+    font-size: 16px;
+    margin: 0;
+}
+
+.diary-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.diary-card {
+    background: rgba(25, 14, 20, 0.85);
+    border: 1px solid rgba(183, 124, 137, 0.5);
+    border-radius: 14px;
+    padding: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(5px);
+}
+
+.diary-card:hover {
+    border-color: #d69eaa;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+.diary-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(183, 124, 137, 0.3);
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+}
+
+.diary-card-header h3 {
+    margin: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: #e5c2c8;
+}
+
+.diary-card-header .mood-badge {
+    background: rgba(165, 91, 116, 0.2);
+    color: #d69eaa;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.diary-card-text {
+    color: #d0b8bd;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+    flex-grow: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3; /* <--- ВОТ ЭТА СТРОКА */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Красивое текстовое поле в модалке */
+#entryEditor {
+    width: 100%;
+    min-height: 200px;
+    background: #160F12;
+    color: #E8DCD5;
+    border: 1px solid #573442;
+    border-radius: 10px;
+    padding: 15px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+}
+#entryEditor:focus {
+    border-color: #a66d80;
+}
+/* --- СЛАЙДЕР --- */
+.diary-slider-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(1000px, 90%);
+    margin: 60px auto;
+    gap: 20px;
+    z-index: 2;
+}
+
+.slider-arrow {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid #704352;
+    background: #291923;
+    color: #d5aab8;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.slider-arrow:hover {
+    background: #4a2a36;
+    color: #fff;
+}
+
+.diary-slide {
+    flex: 1;
+    background: rgba(25, 14, 20, 0.9);
+    border: 1px solid rgba(183, 124, 137, 0.5);
+    border-radius: 20px;
+    padding: 40px;
+    min-height: 400px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+}
+
+.slide-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: #e0b5bd;
+    margin: 0 0 5px;
+}
+
+.slide-mood {
+    display: inline-block;
+    background: rgba(165, 91, 116, 0.2);
+    color: #d69eaa;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.slide-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(183, 124, 137, 0.5), transparent);
+    margin: 20px 0;
+}
+
+.slide-text {
+    font-size: 16px;
+    color: #d0b8bd;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.slide-photos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.slide-photos img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid #573442;
+}
+
+.slider-actions {
+    text-align: center;
+    margin-top: -30px;
+    position: relative;
+    z-index: 3;
+}
+
+.edit-entry {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #9B596B, #713B4E);
+    border: 1px solid #bd8193;
+    border-radius: 30px;
+    color: #fff0f2;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.edit-entry:hover {
+    filter: brightness(1.1);
+}
+
+#entryEditor {
+    width: 100%; min-height: 200px; background: #160F12; color: #E8DCD5;
+    border: 1px solid #573442; border-radius: 10px; padding: 15px;
+    font-family: 'Montserrat', sans-serif; font-size: 14px; resize: vertical; outline: none;
+}

@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Time Capsule — Главная</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="page">
+
+        <!-- ФОНОВОЕ ИЗОБРАЖЕНИЕ -->
+        <img
+            src="/images/image%204.png"
+            class="page-background"
+            alt=""
+        >
+
+        <!-- ШАПКА -->
+        <header class="header">
+
+            <a href="index.html" class="logo">
+                <img
+                    src="/images/image%209.png"
+                    alt="Time Capsule"
+                    class="logo-image"
+                >
+            </a>
+
+            <nav class="navigation">
+                <a href="index.html" class="nav-link active">Главная</a>
+                <a href="diary.html" class="nav-link">Дневник</a>
+                <a href="capsules.html" class="nav-link">Капсулы</a>
+                <a href="calendar.html" class="nav-link">Календарь</a>
+               <a href="statistics.html" class="nav-link">Настроение</a>
+            </nav>
+
+            <div class="header-actions">
+
+                <button class="icon-button" id="searchButton" aria-label="Поиск">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                        <path d="M16 16L21 21"></path>
+                    </svg>
+                </button>
+
+                <a href="profile.html" class="icon-button" aria-label="Профиль">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="8" r="3.5"></circle>
+                        <path d="M5 20C5.5 16.5 8.1 14.5 12 14.5C15.9 14.5 18.5 16.5 19 20"></path>
+                        <circle cx="12" cy="12" r="10"></circle>
+                    </svg>
+                </a>
+
+            </div>
+
+        </header>
+
+        <!-- ПОИСК -->
+        <div class="search-panel" id="searchPanel">
+            <input type="text" placeholder="Найти воспоминание...">
+            <button id="closeSearch" aria-label="Закрыть поиск">×</button>
+        </div>
+
+        <!-- ГЛАВНЫЙ ЭКРАН -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <h1>
+                    Time<br>
+                    Capsule <span class="heart">♡</span>
+                </h1>
+
+                <p class="hero-description">
+                    Сохраняй моменты.<br>
+                    Создавай воспоминания.<br>
+                    Оставляй послания себе в будущее.
+                </p>
+
+                <a href="diary.html" class="main-button">
+                    Перейти в дневник
+                    <span>→</span>
+                </a>
+
+            </div>
+
+            <!-- КАРТОЧКА НАСТРОЕНИЯ -->
+            <aside class="mood-card">
+
+                <div class="date-block">
+
+                    <div>
+                        <p class="card-label">Сегодня</p>
+                        <p class="current-date" id="currentDate"></p>
+                    </div>
+
+                    <a href="diary.html" class="add-button" title="Добавить запись">+</a>
+
+                </div>
+
+                <div class="mood-section">
+
+                    <p class="mood-title">Твоё настроение:</p>
+
+                    <div class="mood-options">
+
+                        <button class="mood-option" data-mood="Отличное" aria-label="Отличное настроение">☺</button>
+                        <button class="mood-option" data-mood="Хорошее" aria-label="Хорошее настроение">☺</button>
+                        <button class="mood-option" data-mood="Нейтральное" aria-label="Нейтральное настроение">😐</button>
+                        <button class="mood-option" data-mood="Грустное" aria-label="Грустное настроение">☹</button>
+                        <button class="mood-option" data-mood="Плохое" aria-label="Плохое настроение">☹</button>
+
+                    </div>
+
+                    <p class="mood-result" id="moodResult"></p>
+
+                </div>
+
+                <div class="card-quote">
+                    «Ты делаешь<br>
+                    этот мир немного<br>
+                    лучше ♡»
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>

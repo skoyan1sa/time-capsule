@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль — Time Capsule</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/profile.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">
+        <img src="/images/image%209.png" alt="Time Capsule" class="logo-image">
+    </a>
+    <nav class="navigation">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="diary.html" class="nav-link">Дневник</a>
+        <a href="capsules.html" class="nav-link">Капсулы</a>
+        <a href="calendar.html" class="nav-link">Календарь</a>
+        <a href="statistics.html" class="nav-link">Настроение</a>
+    </nav>
+    <div class="header-actions">
+        <button class="icon-button" aria-label="Поиск">
+            <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                <path d="M16 16L21 21"></path>
+            </svg>
+        </button>
+        <a href="profile.html" class="icon-button active-icon" aria-label="Профиль">
+            <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="8" r="3.5"></circle>
+                <path d="M5 20C5.5 16.5 8.1 14.5 12 14.5C15.9 14.5 18.5 16.5 19 20"></path>
+                <circle cx="12" cy="12" r="10"></circle>
+            </svg>
+        </a>
+    </div>
+</header>
+
+<main class="page-layout">
+    <aside class="sidebar">
+        <a href="profile.html" class="sidebar-link selected"><span>♙</span> Профиль</a>
+        <a href="history.html?from=profile" class="sidebar-link"><span>✧</span> Моя история</a>
+        <a href="wishes.html?from=profile" class="sidebar-link"><span>♡</span> Список желаний</a>
+        <a href="statistics.html?from=profile" class="sidebar-link"><span>◷</span> Статистика</a>
+        <a href="achievements.html?from=profile" class="sidebar-link"><span>✧</span> Достижения</a>
+        <button class="sidebar-link sidebar-button" id="settingsButton"><span>⚙</span> Настройки</button>
+
+        <!-- БЛОК ВХОДА/ВЫХОДА -->
+        <div class="sidebar-bottom" id="authStatusBlock">
+            <!-- Сюда JS вставит либо "Войти", либо "Выйти" -->
+        </div>
+    </aside>
+
+    <div class="main-content">
+        <div class="welcome-heading">
+            <p class="eyebrow">ТВОЁ ЛИЧНОЕ ПРОСТРАНСТВО</p>
+            <h1>Место, где хранятся твои моменты <span>♡</span></h1>
+            <p>Здесь начинается история твоих воспоминаний.</p>
+        </div>
+
+        <section class="top-grid">
+            <div class="profile-card">
+                <div class="avatar-wrapper">
+                    <img src="/images/image%2016.png" alt="Аватар" class="avatar" id="avatarPreview">
+                    <label for="avatarInput" class="avatar-edit" title="Изменить фото">✎</label>
+                    <input type="file" id="avatarInput" accept="image/*" hidden>
+                </div>
+
+                <h2 class="user-name" id="userName">Гость <span>♡</span></h2>
+                <p class="user-date" id="userStatus">Демо-версия</p>
+
+                <button class="outline-button" id="editProfileButton">
+                    Редактировать профиль
+                </button>
+
+                <div class="profile-divider"></div>
+                <p class="profile-quote">
+                    «Сохраняй то, к чему захочется однажды вернуться».
+                </p>
+            </div>
+
+            <div class="achievements-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">ТВОИ УСПЕХИ</p>
+                        <h2>Мои достижения</h2>
+                    </div>
+                    <a href="achievements.html?from=profile" class="small-link">Все достижения ↗</a>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-icon gold">★</div>
+                    <div><h3>Первые шаги</h3><p>Создай свою первую капсулу</p></div>
+                    <span class="achievement-status">♡</span>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-icon pink">✧</div>
+                    <div><h3>Мастер воспоминаний</h3><p>Добавь 10 записей в дневник</p></div>
+                    <span class="achievement-status">♡</span>
+                </div>
+
+                <div class="achievement-card locked">
+                    <div class="achievement-icon muted">☾</div>
+                    <div><h3>Хранитель времени</h3><p>Создай пять капсул времени</p></div>
+                    <span class="achievement-status">🔒</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ТВОЯ ИСТОРИЯ</p>
+                    <h2>Моё пространство</h2>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <a href="diary.html?from=profile" class="info-card">
+                    <div class="info-icon">✎</div>
+                    <div><p>Личный дневник</p><h3>Мои записи</h3><span>Все мысли в одном месте ↗</span></div>
+                </a>
+                <a href="capsules.html?from=profile" class="info-card">
+                    <div class="info-icon">✉</div>
+                    <div><p>Капсулы времени</p><h3>Моё будущее</h3><span>Письма себе в будущее ↗</span></div>
+                </a>
+                <a href="calendar.html?from=profile" class="info-card">
+                    <div class="info-icon">☾</div>
+                    <div><p>Календарь</p><h3>Мои моменты</h3><span>Важные даты и события ↗</span></div>
+                </a>
+                <a href="statistics.html?from=profile" class="info-card">
+                    <div class="info-icon">♡</div>
+                    <div><p>Настроение</p><h3>Моё состояние</h3><span>Посмотреть статистику ↗</span></div>
+                </a>
+            </div>
+        </section>
+    </div>
+</main>
+
+<div class="modal-overlay" id="editModal">
+    <div class="modal">
+        <button class="modal-close" id="closeEditModal">×</button>
+        <p class="eyebrow">ТВОЯ СТРАНИЦА</p>
+        <h2>Редактировать профиль</h2>
+        <label for="nameInput">Твоё имя</label>
+        <input type="text" id="nameInput" value="Гость" maxlength="30">
+        <button class="primary-button" id="saveProfile">Сохранить изменения</button>
+    </div>
+</div>
+
+<div class="modal-overlay" id="settingsModal">
+    <div class="modal settings-modal">
+        <button class="modal-close" id="closeSettingsModal">×</button>
+        <p class="eyebrow">ТВОЁ ПРОСТРАНСТВО</p>
+        <h2>Настройки</h2>
+        <p class="modal-description">Настрой сайт так, как тебе удобно.</p>
+        <label class="setting-row">
+            <span><strong>Анимации</strong><small>Плавные эффекты при взаимодействии</small></span>
+            <input type="checkbox" id="animationsToggle" checked>
+        </label>
+        <label class="setting-row">
+            <span><strong>Напоминания</strong><small>Показывать напоминание о дневнике</small></span>
+            <input type="checkbox" id="remindersToggle">
+        </label>
+        <label class="setting-row">
+            <span><strong>Показывать декоративные элементы</strong><small>Звёзды и украшения на странице</small></span>
+            <input type="checkbox" id="decorationsToggle" checked>
+        </label>
+        <button class="primary-button" id="saveSettings">Сохранить настройки</button>
+    </div>
+</div>
+
+<script src="/js/profile.js"></script>
+</body>
+</html>
